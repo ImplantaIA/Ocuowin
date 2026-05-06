@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OCUO Renova — Recomienda energía renovable y gana dinero">
+<title>OCUO Renova — Recomienda · Instala · Gana</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230AABF0'/><text y='22' x='5' font-size='18'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+/* ─── Tokens ─────────────────────────────────────── */
+:root{
+  --cyan:   #0AABF0;
+  --cyan2:  #0890CC;
+  --cyan3:  #065E87;
+  --teal:   #00D4AA;
+  --teal2:  #00B894;
+  --tealL:  rgba(0,212,170,.12);
+  --cyanL:  rgba(10,171,240,.10);
+  --cyanM:  rgba(10,171,240,.18);
+
+  --bg:     #F0FAFE;
+  --surf:   #FFFFFF;
+  --card:   #FFFFFF;
+  --brd:    rgba(10,171,240,.15);
+  --brdH:   rgba(10,171,240,.30);
+  --txt:    #0A1F2E;
+  --txt2:   #3A6070;
+  --txt3:   #7AAABB;
+
+  --grn:    #10B981;--grnL:rgba(16,185,129,.10);
+  --amb:    #F59E0B;--ambL:rgba(245,158,11,.10);
+  --red:    #EF4444;--redL:rgba(239,68,68,.10);
+  --pur:    #8B5CF6;--purL:rgba(139,92,246,.10);
+
+  --hero: linear-gradient(135deg,#065E87 0%,#0AABF0 55%,#00D4AA 100%);
+  --heroR:linear-gradient(135deg,#00D4AA 0%,#0AABF0 55%,#065E87 100%);
+  --grad-text: linear-gradient(90deg,#0AABF0,#00D4AA);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{min-height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+
+/* ─── Typo ───────────────────────────────────────── */
+.mono{font-family:'DM Mono','Courier New',monospace}
+.grad{background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─── Animations ─────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blobA{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+@keyframes blobB{0%,100%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}50%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}
+.a0{animation:fadeUp .32s ease both}
+.a1{animation:fadeUp .32s .06s ease both;opacity:0}
+.a2{animation:fadeUp .32s .12s ease both;opacity:0}
+.a3{animation:fadeUp .32s .18s ease both;opacity:0}
+.a4{animation:fadeUp .32s .24s ease both;opacity:0}
+.a5{animation:fadeUp .32s .30s ease both;opacity:0}
+
+/* ─── Buttons ────────────────────────────────────── */
+.btn{cursor:pointer;border:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .18s ease;white-space:nowrap}
+.btn:hover{opacity:.86}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--cyan);color:#fff;border-radius:11px;padding:11px 22px}
+.btn-p:hover{background:var(--cyan2);opacity:1}
+.btn-t{background:var(--teal);color:#fff;border-radius:11px;padding:11px 22px}
+.btn-t:hover{background:var(--teal2);opacity:1}
+.btn-o{background:transparent;color:var(--cyan);border:1.5px solid var(--brd);border-radius:11px;padding:10px 20px}
+.btn-o:hover{background:var(--cyanL);border-color:var(--cyan);opacity:1}
+.btn-g{background:transparent;color:var(--txt2);border-radius:9px;padding:8px 14px}
+.btn-g:hover{background:var(--cyanL);opacity:1}
+
+/* ─── Inputs ─────────────────────────────────────── */
+input,select,textarea{font-family:'Plus Jakarta Sans',system-ui,sans-serif;outline:none;transition:border-color .18s,box-shadow .18s;width:100%;padding:11px 14px;border:1.5px solid var(--brd);border-radius:11px;background:var(--surf);color:var(--txt);font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyanL)}
+input::placeholder,textarea::placeholder{color:var(--txt3)}
+label{font-size:11px;font-weight:800;color:var(--txt3);letter-spacing:.06em;display:block;margin-bottom:6px}
+
+/* ─── Card ───────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--brd);border-radius:16px}
+.cp{padding:22px 24px}
+
+/* ─── Status pills ───────────────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px;letter-spacing:.02em;white-space:nowrap}
+
+/* ─── Table ──────────────────────────────────────── */
+.trow:hover td{background:var(--bg)!important}
+
+/* ─── Modal ──────────────────────────────────────── */
+.mbg{position:fixed;inset:0;background:rgba(6,30,47,.65);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px;animation:fadeUp .2s ease}
+.mbox{background:var(--surf);border:1px solid var(--brd);border-radius:20px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(6,30,47,.22);max-height:90vh;overflow-y:auto}
+
+/* ─── Progress ───────────────────────────────────── */
+.prog{height:6px;background:var(--cyanL);border-radius:3px;overflow:hidden}
+.prog-f{height:100%;border-radius:3px;background:var(--grad-text);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--brd);border-radius:3px}
+
+/* ─── Toast ──────────────────────────────────────── */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--txt);color:#fff;border-radius:12px;padding:12px 22px;font-size:13px;font-weight:600;opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:9999;pointer-events:none;white-space:nowrap;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media(max-width:600px){.hd{display:none!important}.mn{display:flex!important}.hm{display:none!important}}
+@media(min-width:601px){.mn{display:none!important}}
+
+/* ─── Login specific ─────────────────────────────── */
+.login-bg{
+  min-height:100vh;
+  background: radial-gradient(ellipse at 20% 50%, rgba(10,171,240,.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(0,212,170,.12) 0%, transparent 50%),
+              var(--bg);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.blob{position:absolute;width:320px;height:320px;opacity:.06;background:var(--cyan);filter:blur(40px)}
+
+/* ─── Energy type tags ───────────────────────────── */
+.etag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px}
+
+/* FAQ */
+.faq{border-bottom:1px solid var(--brd);cursor:pointer}
+.faq:last-child{border-bottom:none}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+<div id="toast"></div>
+
+<script type="text/babel">
+const {useState,useCallback,useEffect,useRef} = React;
+
+/* ═══════════════════════════════ DATA ════════════════════════════ */
+const APP_NAME = "OCUO Renova";
+const TAGLINE  = "Recomienda · Instala · Gana";
+const REF_LINK = "https://ocuorenova.com/r/carlos-r8x9";
+
+const STATUS = {
+  enviada:     {label:"Enviada",       color:"#0AABF0", bg:"rgba(10,171,240,.10)",  dot:"🔵"},
+  contactando: {label:"Contactando",   color:"#F59E0B", bg:"rgba(245,158,11,.10)", dot:"🟡"},
+  presupuesto: {label:"Presupuestado", color:"#8B5CF6", bg:"rgba(139,92,246,.10)", dot:"🟣"},
+  instalado:   {label:"¡Instalado! ✅",color:"#10B981", bg:"rgba(16,185,129,.10)", dot:"🟢"},
+  descartado:  {label:"Descartado",   color:"#EF4444", bg:"rgba(239,68,68,.10)",  dot:"🔴"},
+};
+const TIMELINE = ["enviada","contactando","presupuesto","instalado"];
+
+const ENERGY_TYPES = [
+  {id:"solar",     icon:"☀️",  label:"Solar fotovoltaica", reward:400},
+  {id:"aero",      icon:"🌡️", label:"Aerotermia",          reward:350},
+  {id:"bateria",   icon:"🔋",  label:"Batería doméstica",   reward:300},
+  {id:"cargador",  icon:"⚡",  label:"Cargador VE",         reward:200},
+  {id:"caldera",   icon:"🔥",  label:"Caldera de biomasa",  reward:280},
+  {id:"aislamiento",icon:"🏠", label:"Aislamiento térmico", reward:250},
+];
+
+const getReward = type => ENERGY_TYPES.find(e=>e.id===type)?.reward||350;
+const getEnergy = type => ENERGY_TYPES.find(e=>e.id===type)||ENERGY_TYPES[0];
+
+const SAMPLE = [
+  {id:1,type:"solar",    contact:"Carmen Soler",   city:"Barcelona", date:"2025-03-10",status:"instalado",  reward:400,notes:"Instalación de 10 paneles en tejado"},
+  {id:2,type:"aero",     contact:"Marcos Iglesias",city:"Madrid",    date:"2025-04-02",status:"presupuesto",reward:null,notes:"Vivienda unifamiliar 180m²"},
+  {id:3,type:"cargador", contact:"Lucía Fernández",city:"Valencia",  date:"2025-04-15",status:"contactando",reward:null,notes:"Garaje comunitario"},
+  {id:4,type:"solar",    contact:"Roberto Vidal",  city:"Sevilla",   date:"2025-04-20",status:"enviada",    reward:null,notes:""},
+  {id:5,type:"bateria",  contact:"Ana Pérez",       city:"Málaga",    date:"2025-01-18",status:"instalado",  reward:300,notes:"Batería + solar ya instalado"},
+  {id:6,type:"caldera",  contact:"Daniel Torres",  city:"Bilbao",    date:"2025-02-28",status:"descartado", reward:null,notes:"Comunidad no llegó a acuerdo"},
+];
+
+const FAQS=[
+  {q:"¿Qué es una recomendación energética?",a:"Es cuando conoces a alguien que podría beneficiarse de energía renovable (solar, aerotermia, cargador…) y lo conectas con un instalador experto de OCUO. Si la instalación se lleva a cabo, tú cobras."},
+  {q:"¿Cuánto puedo ganar por recomendación?",a:"Depende del tipo de instalación: Solar fotovoltaica ~400€, Aerotermia ~350€, Batería doméstica ~300€, Cargador de VE ~200€. Sin límite de recomendaciones."},
+  {q:"¿Necesito saber de energías renovables?",a:"Para nada. Solo necesitas conocer a alguien interesado. Nuestros expertos se encargan de todo: visita técnica, presupuesto, tramitación de subvenciones e instalación."},
+  {q:"¿Cuándo cobro?",a:"Una vez completada la instalación y firmado el acta de puesta en marcha, la recompensa se acredita en tu cuenta. El pago se transfiere en un máximo de 10 días hábiles."},
+  {q:"¿Puedo hacer recomendaciones para comunidades de vecinos?",a:"¡Sí! Las instalaciones comunitarias (solar compartida, cargadores colectivos) tienen recompensas especiales por el mayor volumen. Contáctanos para más info."},
+  {q:"¿Se pueden combinar con ayudas del gobierno?",a:"Absolutamente. Nuestros técnicos gestionan automáticamente las subvenciones del IDAE, Next Generation EU y ayudas autonómicas, maximizando el ahorro del cliente."},
+];
+
+/* ═══════════════════════════════ UTILS ═══════════════════════════ */
+const eur  = n => `${Number(n).toLocaleString("es-ES")} €`;
+const dFmt = d => new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"2-digit",month:"short",year:"numeric"});
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2800)}
+
+/* ═══════════════════════════════ OCUO LOGO SVG ════════════════════ */
+function OcuoLogo({size=120,dark=false}){
+  const main  = "#0AABF0";
+  const dot   = "#00D4AA";
+  const h     = size;
+  const w     = size * 3.2;
+  return(
+    <svg width={w} height={h} viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg" style={{display:"block"}}>
+      {/* O */}
+      <circle cx="50" cy="50" r="36" fill="none" stroke={main} strokeWidth="18" strokeLinecap="round"/>
+      <circle cx="50" cy="14" r="7" fill={dot}/>
+
+      {/* C */}
+      <path d="M126,50 a36,36 0 1,0 0,.01" fill="none" stroke={main} strokeWidth="18" strokeLinecap="round"
+        strokeDasharray="170 226"/>
+      <circle cx="126" cy="50" r="7" fill={dot}/>
+
+      {/* U */}
+      <path d="M182,14 L182,56 a30,30 0 0,0 60,0 L242,14" fill="none" stroke={main} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+
+      {/* O */}
+      <circle cx="300" cy="50" r="36" fill="none" stroke={main} strokeWidth="18" strokeLinecap="round"/>
+      <circle cx="300" cy="14" r="7" fill={dot}/>
+    </svg>
+  );
+}
+
+/* ═══════════════════════════════ MICRO COMPONENTS ═════════════════ */
+function Avatar({name,size=34}){
+  const init=(name||"?").trim().split(" ").map(w=>w[0]?.toUpperCase()||"").slice(0,2).join("");
+  const hue=((name||"A").charCodeAt(0)*53+((name||"A").charCodeAt(1)||0)*17)%360;
+  return(
+    <div style={{width:size,height:size,borderRadius:"50%",flexShrink:0,
+      background:`hsl(${hue},55%,88%)`,border:`1.5px solid hsl(${hue},55%,72%)`,
+      display:"flex",alignItems:"center",justifyContent:"center",
+      fontSize:size*.33,fontWeight:700,color:`hsl(${hue},55%,28%)`}}>
+      {init}
+    </div>
+  );
+}
+
+function Pill({status}){
+  const s=STATUS[status]||STATUS.enviada;
+  return <span className="pill" style={{background:s.bg,color:s.color}}>{s.dot} {s.label}</span>;
+}
+
+function EnergyTag({type}){
+  const e=getEnergy(type);
+  return <span className="etag" style={{background:"var(--cyanL)",color:"var(--cyan2)"}}>{e.icon} {e.label}</span>;
+}
+
+function Field({label,children,mb=14}){
+  return <div style={{marginBottom:mb}}><label>{label}</label>{children}</div>;
+}
+
+/* ═══════════════════════════════ LOGIN ════════════════════════════ */
+function Login({onLogin}){
+  const [mode,setMode]     = useState("login");   // login | register
+  const [email,setEmail]   = useState("");
+  const [pass,setPass]     = useState("");
+  const [name,setName]     = useState("");
+  const [loading,setLoading]= useState(false);
+  const [err,setErr]       = useState("");
+
+  const DEMO = {email:"demo@ocuorenova.com", pass:"renova2025"};
+
+  const submit = (e) => {
+    e.preventDefault(); setErr("");
+    if(mode==="login"){
+      if(email===DEMO.email&&pass===DEMO.pass){
+        setLoading(true); setTimeout(()=>onLogin({name:"Carlos Ruiz",email}),900);
+      } else {
+        setErr("Credenciales incorrectas. Usa las credenciales demo.");
+      }
+    } else {
+      if(!name.trim()||!email.trim()||!pass.trim()){setErr("Completa todos los campos.");return;}
+      setLoading(true); setTimeout(()=>onLogin({name:name.trim(),email}),900);
+    }
+  };
+
+  return(
+    <div className="login-bg">
+      {/* Blobs */}
+      <div className="blob" style={{top:"10%",left:"5%",animation:"blobA 8s ease-in-out infinite"}}/>
+      <div className="blob" style={{bottom:"5%",right:"10%",background:"var(--teal)",animation:"blobB 10s ease-in-out infinite"}}/>
+
+      <div style={{width:"100%",maxWidth:900,display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,borderRadius:24,overflow:"hidden",boxShadow:"0 32px 100px rgba(6,30,47,.18)",position:"relative"}}>
+
+        {/* Left panel — hero */}
+        <div style={{background:"var(--hero)",padding:"50px 40px",display:"flex",flexDirection:"column",justifyContent:"center",position:"relative",overflow:"hidden"}}>
+          <div style={{position:"absolute",top:-40,right:-40,width:200,height:200,borderRadius:"50%",background:"rgba(255,255,255,.05)"}}/>
+          <div style={{position:"absolute",bottom:-60,left:-30,width:260,height:260,borderRadius:"50%",background:"rgba(0,0,0,.06)"}}/>
+
+          <div style={{marginBottom:28,position:"relative"}}>
+            <OcuoLogo size={36}/>
+            <div style={{fontSize:10,fontWeight:800,color:"rgba(255,255,255,.6)",letterSpacing:".1em",marginTop:6}}>{TAGLINE}</div>
+          </div>
+
+          <div style={{fontSize:28,fontWeight:800,color:"#fff",lineHeight:1.25,marginBottom:12,position:"relative"}}>
+            Gana dinero<br/>recomendando<br/><span style={{color:"var(--teal)"}}>energía limpia</span>
+          </div>
+          <div style={{fontSize:14,color:"rgba(255,255,255,.75)",lineHeight:1.7,marginBottom:32,position:"relative"}}>
+            Conecta a tus conocidos con instaladores expertos de solar, aerotermia, cargadores VE y más. Cada instalación completada = recompensa para ti.
+          </div>
+
+          <div style={{display:"flex",flexDirection:"column",gap:10,position:"relative"}}>
+            {[["☀️","Solar fotovoltaica","400 € / instalación"],["🌡️","Aerotermia","350 € / instalación"],["⚡","Cargador VE","200 € / instalación"]].map(([e,l,r])=>(
+              <div key={l} style={{display:"flex",alignItems:"center",gap:12,background:"rgba(255,255,255,.1)",borderRadius:10,padding:"10px 14px"}}>
+                <span style={{fontSize:20}}>{e}</span>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:13,fontWeight:700,color:"#fff"}}>{l}</div>
+                </div>
+                <div className="mono" style={{fontSize:13,fontWeight:700,color:"var(--teal)"}}>{r}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right panel — form */}
+        <div style={{background:"var(--surf)",padding:"50px 40px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
+          <div style={{marginBottom:28}}>
+            <div style={{fontSize:22,fontWeight:800,marginBottom:4}}>{mode==="login"?"Bienvenido de nuevo":"Crea tu cuenta"}</div>
+            <div style={{fontSize:13,color:"var(--txt3)"}}>
+              {mode==="login"?"¿No tienes cuenta? ":"¿Ya tienes cuenta? "}
+              <span style={{color:"var(--cyan)",fontWeight:700,cursor:"pointer"}} onClick={()=>{setMode(m=>m==="login"?"register":"login");setErr("")}}>
+                {mode==="login"?"Regístrate gratis →":"Inicia sesión →"}
+              </span>
+            </div>
+          </div>
+
+          <form onSubmit={submit} style={{display:"flex",flexDirection:"column",gap:0}}>
+            {mode==="register"&&(
+              <Field label="NOMBRE COMPLETO" mb={16}>
+                <input value={name} onChange={e=>setName(e.target.value)} placeholder="Tu nombre y apellidos" required/>
+              </Field>
+            )}
+            <Field label="EMAIL" mb={16}>
+              <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="tu@correo.com" required/>
+            </Field>
+            <Field label="CONTRASEÑA" mb={20}>
+              <input type="password" value={pass} onChange={e=>setPass(e.target.value)} placeholder="••••••••" required/>
+            </Field>
+
+            {err&&(
+              <div style={{fontSize:12,color:"var(--red)",background:"var(--redL)",border:"1px solid var(--red)33",borderRadius:9,padding:"10px 14px",marginBottom:14}}>
+                ⚠️ {err}
+              </div>
+            )}
+
+            <button type="submit" className="btn btn-p" disabled={loading}
+              style={{width:"100%",padding:"13px",fontSize:15,fontWeight:800,opacity:loading?.7:1}}>
+              {loading?(
+                <span style={{display:"flex",alignItems:"center",gap:8}}>
+                  <span style={{width:16,height:16,border:"2.5px solid rgba(255,255,255,.3)",borderTopColor:"#fff",borderRadius:"50%",display:"inline-block",animation:"spin .7s linear infinite"}}/>
+                  Accediendo…
+                </span>
+              ):(mode==="login"?"Entrar →":"Crear cuenta →")}
+            </button>
+          </form>
+
+          {mode==="login"&&(
+            <div style={{marginTop:20,background:"var(--cyanL)",border:"1px solid var(--brd)",borderRadius:11,padding:"12px 16px"}}>
+              <div style={{fontSize:11,fontWeight:800,color:"var(--txt3)",letterSpacing:".05em",marginBottom:6}}>DEMO — CREDENCIALES DE PRUEBA</div>
+              <div className="mono" style={{fontSize:12,color:"var(--txt2)",lineHeight:1.8}}>
+                📧 demo@ocuorenova.com<br/>🔑 renova2025
+              </div>
+              <button className="btn" onClick={()=>{setEmail("demo@ocuorenova.com");setPass("renova2025")}}
+                style={{marginTop:8,fontSize:11,fontWeight:700,background:"var(--cyanM)",color:"var(--cyan2)",borderRadius:8,padding:"5px 12px",border:"none"}}>
+                Autocompletar →
+              </button>
+            </div>
+          )}
+
+          <div style={{marginTop:24,fontSize:11,color:"var(--txt3)",textAlign:"center",lineHeight:1.6}}>
+            Al continuar aceptas los <span style={{color:"var(--cyan)",cursor:"pointer"}}>Términos de servicio</span> y la <span style={{color:"var(--cyan)",cursor:"pointer"}}>Política de privacidad</span> de OCUO Renova.
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: show only form on small screens */}
+      <style>{`@media(max-width:700px){.login-bg>div{grid-template-columns:1fr!important}.login-bg>div>div:first-child{display:none!important}.login-bg>div>div:last-child{padding:40px 28px!important}}`}</style>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ NEW REC MODAL ════════════════════ */
+function NewRecModal({onAdd,onClose}){
+  const [step,setStep]   = useState(1);
+  const [type,setType]   = useState("solar");
+  const [city,setCity]   = useState("");
+  const [notes,setNotes] = useState("");
+  const [cName,setCName] = useState("");
+  const [cPhone,setCPhone]=useState("");
+  const [cEmail,setCEmail]=useState("");
+  const [done,setDone]   = useState(false);
+
+  const energy = getEnergy(type);
+
+  const submit=()=>{
+    if(!cName.trim()||!city.trim()) return;
+    onAdd({id:Date.now(),type,city:city.trim(),contact:cName.trim(),date:new Date().toISOString().slice(0,10),status:"enviada",reward:null,notes:notes.trim()});
+    setDone(true);
+  };
+
+  return(
+    <div className="mbg" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="mbox">
+        {done?(
+          <div style={{padding:"44px 32px",textAlign:"center"}}>
+            <div style={{fontSize:52,marginBottom:12,animation:"float 2s ease-in-out infinite"}}>🎉</div>
+            <div style={{fontSize:20,fontWeight:800,marginBottom:8}}>¡Recomendación enviada!</div>
+            <div style={{fontSize:14,color:"var(--txt2)",lineHeight:1.7,marginBottom:28}}>
+              Un instalador experto contactará con <strong>{cName}</strong><br/>en menos de 24 horas. Te avisaremos del progreso.
+            </div>
+            <div style={{background:"var(--cyanL)",borderRadius:12,padding:"14px",marginBottom:20,display:"flex",alignItems:"center",gap:12}}>
+              <span style={{fontSize:28}}>{energy.icon}</span>
+              <div style={{textAlign:"left"}}>
+                <div style={{fontSize:12,color:"var(--txt3)",fontWeight:700}}>RECOMPENSA POTENCIAL</div>
+                <div className="mono" style={{fontSize:20,fontWeight:700,color:"var(--teal)"}}>{eur(energy.reward)}</div>
+              </div>
+            </div>
+            <button className="btn btn-p" onClick={onClose} style={{width:"100%",padding:"13px"}}>Volver al panel</button>
+          </div>
+        ):(
+          <div style={{padding:"24px 28px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
+              <div>
+                <div style={{fontSize:17,fontWeight:800}}>Nueva recomendación</div>
+                <div style={{fontSize:12,color:"var(--txt3)",marginTop:2}}>Paso {step} de 2</div>
+              </div>
+              <button className="btn btn-g" onClick={onClose} style={{width:30,height:30,borderRadius:8,padding:0,fontSize:18}}>×</button>
+            </div>
+            <div style={{display:"flex",gap:6,marginBottom:22}}>
+              {[1,2].map(n=><div key={n} style={{flex:1,height:4,borderRadius:2,background:step>=n?"var(--cyan)":"var(--cyanL)",transition:"background .3s"}}/>)}
+            </div>
+
+            {step===1&&(
+              <>
+                <Field label="TIPO DE INSTALACIÓN RENOVABLE" mb={16}>
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+                    {ENERGY_TYPES.map(e=>(
+                      <button key={e.id} className="btn" onClick={()=>setType(e.id)}
+                        style={{padding:"10px",borderRadius:10,fontSize:12,fontWeight:600,
+                          background:type===e.id?"var(--cyan)":"var(--bg)",
+                          color:type===e.id?"#fff":"var(--txt2)",
+                          border:`1.5px solid ${type===e.id?"var(--cyan)":"var(--brd)"}`,
+                          flexDirection:"column",gap:3}}>
+                        <span style={{fontSize:20}}>{e.icon}</span>
+                        <span>{e.label}</span>
+                        <span className="mono" style={{fontSize:10,opacity:.8}}>{eur(e.reward)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </Field>
+                <Field label="CIUDAD O CÓDIGO POSTAL" mb={14}>
+                  <input value={city} onChange={e=>setCity(e.target.value)} placeholder="Ej: Barcelona, 28001, Sevilla…"/>
+                </Field>
+                <Field label="NOTAS SOBRE LA VIVIENDA / INSTALACIÓN" mb={18}>
+                  <textarea value={notes} onChange={e=>setNotes(e.target.value)} rows={2}
+                    placeholder="Ej: Casa unifamiliar, tejado orientado al sur, ya tiene factura eléctrica alta…" style={{resize:"none"}}/>
+                </Field>
+                <button className="btn btn-p" onClick={()=>city.trim()&&setStep(2)}
+                  style={{width:"100%",padding:"12px",opacity:city.trim()?1:.4}}>
+                  Siguiente →
+                </button>
+              </>
+            )}
+
+            {step===2&&(
+              <>
+                <div style={{background:"var(--cyanL)",border:"1px solid var(--brd)",borderRadius:10,padding:"10px 14px",marginBottom:18,display:"flex",alignItems:"center",gap:10}}>
+                  <span style={{fontSize:22}}>{energy.icon}</span>
+                  <div>
+                    <div style={{fontSize:13,fontWeight:700}}>{energy.label} en {city}</div>
+                    <div className="mono" style={{fontSize:12,color:"var(--teal)",fontWeight:700}}>Recompensa: {eur(energy.reward)}</div>
+                  </div>
+                </div>
+                <Field label="NOMBRE DEL CONTACTO *" mb={14}>
+                  <input value={cName} onChange={e=>setCName(e.target.value)} placeholder="Nombre y apellidos" required/>
+                </Field>
+                <Field label="TELÉFONO" mb={14}>
+                  <input value={cPhone} onChange={e=>setCPhone(e.target.value)} placeholder="+34 600 000 000"/>
+                </Field>
+                <Field label="EMAIL" mb={18}>
+                  <input type="email" value={cEmail} onChange={e=>setCEmail(e.target.value)} placeholder="correo@ejemplo.com"/>
+                </Field>
+                <div style={{display:"flex",gap:8}}>
+                  <button className="btn btn-o" onClick={()=>setStep(1)} style={{flex:1,padding:"12px"}}>← Atrás</button>
+                  <button className="btn btn-p" onClick={submit} style={{flex:2,padding:"12px",opacity:cName.trim()?1:.4}}>
+                    🚀 Enviar recomendación
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ WITHDRAW MODAL ═══════════════════ */
+function WithdrawModal({balance,onClose}){
+  const [amount,setAmount]=useState(Math.floor(balance)||0);
+  const [method,setMethod]=useState("bizum");
+  const [acc,setAcc]      =useState("");
+  const [done,setDone]    =useState(false);
+  const ok = acc.trim()&&amount>0&&amount<=balance;
+  return(
+    <div className="mbg" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="mbox">
+        {done?(
+          <div style={{padding:"44px 32px",textAlign:"center"}}>
+            <div style={{fontSize:52,marginBottom:12}}>💸</div>
+            <div style={{fontSize:20,fontWeight:800,marginBottom:8}}>¡Transferencia en camino!</div>
+            <div style={{fontSize:14,color:"var(--txt2)",lineHeight:1.7,marginBottom:28}}><strong>{eur(amount)}</strong> llegarán en un plazo máximo de 10 días hábiles.</div>
+            <button className="btn btn-p" onClick={onClose} style={{width:"100%",padding:"13px"}}>Entendido</button>
+          </div>
+        ):(
+          <div style={{padding:"24px 28px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
+              <div style={{fontSize:17,fontWeight:800}}>Retirar saldo</div>
+              <button className="btn btn-g" onClick={onClose} style={{width:30,height:30,borderRadius:8,padding:0,fontSize:18}}>×</button>
+            </div>
+            <div style={{background:"var(--hero)",borderRadius:14,padding:"18px 20px",marginBottom:20,color:"#fff"}}>
+              <div style={{fontSize:11,fontWeight:700,opacity:.7,letterSpacing:".06em",marginBottom:4}}>SALDO DISPONIBLE</div>
+              <div className="mono" style={{fontSize:30,fontWeight:700}}>{eur(balance)}</div>
+            </div>
+            <Field label="IMPORTE A RETIRAR (€)" mb={14}>
+              <input type="number" min="1" max={balance} value={amount} onChange={e=>setAmount(Number(e.target.value))}/>
+              {amount>balance&&<div style={{fontSize:11,color:"var(--red)",marginTop:5}}>Supera tu saldo disponible.</div>}
+            </Field>
+            <Field label="MÉTODO DE COBRO" mb={14}>
+              <select value={method} onChange={e=>setMethod(e.target.value)}>
+                <option value="bizum">📱 Bizum</option>
+                <option value="banco">🏦 Transferencia bancaria (IBAN)</option>
+                <option value="paypal">💸 PayPal</option>
+              </select>
+            </Field>
+            <Field label={method==="banco"?"IBAN":method==="bizum"?"TELÉFONO BIZUM":"EMAIL PAYPAL"} mb={20}>
+              <input value={acc} onChange={e=>setAcc(e.target.value)}
+                placeholder={method==="banco"?"ES12 0000 0000 00 0000000000":method==="bizum"?"+34 600 000 000":"tu@paypal.com"}/>
+            </Field>
+            <button className="btn btn-p" onClick={()=>ok&&setDone(true)}
+              style={{width:"100%",padding:"13px",opacity:ok?1:.4,cursor:ok?"pointer":"not-allowed"}}>
+              Solicitar {eur(amount)}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ DETAIL MODAL ═════════════════════ */
+function DetailModal({rec,onClose,onUpdate}){
+  const curr  = TIMELINE.indexOf(rec.status);
+  const energy= getEnergy(rec.type);
+  return(
+    <div className="mbg" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="mbox">
+        <div style={{padding:"24px 28px"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:18}}>
+            <div>
+              <div style={{fontSize:17,fontWeight:800,marginBottom:6}}>{rec.contact}</div>
+              <Pill status={rec.status}/>
+            </div>
+            <button className="btn btn-g" onClick={onClose} style={{width:30,height:30,borderRadius:8,padding:0,fontSize:18}}>×</button>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:18}}>
+            {[["Tipo",<EnergyTag type={rec.type}/>],["Ciudad",rec.city],["Fecha",dFmt(rec.date)],["Recompensa",rec.reward?<span className="mono" style={{color:"var(--teal)",fontWeight:700}}>{eur(rec.reward)}</span>:"Pendiente"]].map(([k,v])=>(
+              <div key={k} style={{background:"var(--bg)",borderRadius:10,padding:"10px 14px"}}>
+                <div style={{fontSize:10,fontWeight:800,color:"var(--txt3)",letterSpacing:".06em",marginBottom:4}}>{k.toUpperCase()}</div>
+                <div style={{fontSize:13,fontWeight:600}}>{v}</div>
+              </div>
+            ))}
+          </div>
+
+          {rec.notes&&<div style={{background:"var(--ambL)",borderRadius:10,padding:"10px 14px",marginBottom:18,fontSize:13,color:"var(--amb)"}}>📝 {rec.notes}</div>}
+
+          {/* Timeline */}
+          {rec.status!=="descartado"&&(
+            <div style={{marginBottom:18}}>
+              <div style={{fontSize:11,fontWeight:800,color:"var(--txt3)",letterSpacing:".06em",marginBottom:12}}>PROGRESO DE LA INSTALACIÓN</div>
+              <div style={{display:"flex",alignItems:"center"}}>
+                {TIMELINE.map((s,i)=>{
+                  const done=i<=curr,active=i===curr;
+                  return(
+                    <React.Fragment key={s}>
+                      <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
+                        <div style={{width:28,height:28,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,
+                          background:done?"var(--cyan)":"var(--bg)",color:done?"#fff":"var(--txt3)",
+                          border:active?"3px solid rgba(10,171,240,.35)":"none",flexShrink:0}}>
+                          {done&&!active?"✓":i+1}
+                        </div>
+                        <div style={{fontSize:9,fontWeight:600,color:done?"var(--cyan)":"var(--txt3)",whiteSpace:"nowrap",maxWidth:52,textAlign:"center",lineHeight:1.2}}>
+                          {STATUS[s]?.label?.replace(" ✅","")}
+                        </div>
+                      </div>
+                      {i<TIMELINE.length-1&&<div style={{flex:1,height:2,background:i<curr?"var(--cyan)":"var(--cyanL)",margin:"0 4px",marginBottom:20}}/>}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Demo update */}
+          {rec.status!=="instalado"&&rec.status!=="descartado"&&(
+            <div>
+              <div style={{fontSize:11,fontWeight:800,color:"var(--txt3)",letterSpacing:".06em",marginBottom:8}}>SIMULAR CAMBIO DE ESTADO</div>
+              <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                {Object.entries(STATUS).filter(([k])=>k!==rec.status).map(([k,v])=>(
+                  <button key={k} className="btn" onClick={()=>{onUpdate(rec.id,k);toast(`Estado: ${v.label}`);onClose();}}
+                    style={{padding:"5px 12px",borderRadius:8,fontSize:11,fontWeight:700,background:v.bg,color:v.color,border:`1px solid ${v.color}33`}}>
+                    {v.dot} {v.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ DASHBOARD ════════════════════════ */
+function Dashboard({recs,user,onNew,onWithdraw}){
+  const done    = recs.filter(r=>r.status==="instalado");
+  const active  = recs.filter(r=>!["instalado","descartado"].includes(r.status));
+  const balance = done.reduce((s,r)=>s+(r.reward||350),0);
+  const pending = active.length*350;
+
+  return(
+    <div style={{display:"flex",flexDirection:"column",gap:18}}>
+
+      {/* Hero */}
+      <div className="a0" style={{background:"var(--hero)",borderRadius:20,padding:"28px",color:"#fff",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",top:-30,right:-30,fontSize:100,opacity:.07,transform:"rotate(-10deg)"}}>☀️</div>
+        <div style={{position:"absolute",bottom:-40,right:80,fontSize:72,opacity:.06}}>⚡</div>
+        <div style={{fontSize:13,fontWeight:700,opacity:.7,letterSpacing:".04em",marginBottom:5}}>BIENVENIDO</div>
+        <div style={{fontSize:26,fontWeight:800,letterSpacing:"-.02em",marginBottom:4}}>Hola, {user.name.split(" ")[0]} 👋</div>
+        <div style={{fontSize:14,opacity:.82,marginBottom:20}}>
+          Tienes <strong>{active.length}</strong> recomendaciones activas y <strong>{eur(balance)}</strong> disponibles para retirar.
+        </div>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+          <button className="btn" onClick={onNew} style={{background:"#fff",color:"var(--cyan2)",padding:"11px 22px",borderRadius:11,fontWeight:800,fontSize:14}}>
+            ☀️ Nueva recomendación
+          </button>
+          {balance>0&&(
+            <button className="btn" onClick={onWithdraw} style={{background:"rgba(255,255,255,.15)",color:"#fff",border:"1.5px solid rgba(255,255,255,.35)",padding:"11px 22px",borderRadius:11,fontWeight:700,fontSize:14}}>
+              💸 Retirar {eur(balance)}
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:10}}>
+        {[
+          {cls:"a1",l:"SALDO DISPONIBLE",   v:eur(balance),  i:"💰",s:"Listo para transferir"},
+          {cls:"a2",l:"EN NEGOCIACIÓN",      v:eur(pending),  i:"⏳",s:`${active.length} en curso`},
+          {cls:"a3",l:"INSTALACIONES",        v:done.length,   i:"🏆",s:"Completadas"},
+          {cls:"a4",l:"TOTAL ENVIADAS",       v:recs.length,   i:"📤",s:"Desde el inicio"},
+        ].map(({cls,l,v,i,s})=>(
+          <div key={l} className={`card cp ${cls}`}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10}}>
+              <span style={{fontSize:10,fontWeight:800,color:"var(--txt3)",letterSpacing:".08em"}}>{l}</span>
+              <div style={{width:30,height:30,borderRadius:8,background:"var(--cyanL)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,flexShrink:0}}>{i}</div>
+            </div>
+            <div className="mono" style={{fontSize:22,fontWeight:700,letterSpacing:"-.02em",lineHeight:1.2}}>{v}</div>
+            <div style={{fontSize:11,color:"var(--txt3)",marginTop:5}}>{s}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Share link */}
+      <div className="card cp a2">
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
+          <div style={{width:32,height:32,borderRadius:9,background:"var(--tealL)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17}}>🔗</div>
+          <div>
+            <div style={{fontWeight:700,fontSize:14}}>Tu enlace personal</div>
+            <div style={{fontSize:12,color:"var(--txt3)"}}>Compártelo y gana por cada instalación completada</div>
+          </div>
+        </div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:10}}>
+          <div className="mono" style={{flex:1,minWidth:180,background:"var(--bg)",border:"1px solid var(--brd)",borderRadius:10,padding:"9px 14px",fontSize:11,color:"var(--txt3)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
+            {REF_LINK}
+          </div>
+          <button className="btn btn-p" onClick={()=>{navigator.clipboard?.writeText(REF_LINK);toast("✅ ¡Enlace copiado!")}}>
+            📋 Copiar
+          </button>
+          <button className="btn btn-t" onClick={()=>{const url=`https://wa.me/?text=${encodeURIComponent(`¿Quieres ahorrar en energía? Te recomiendo instalar placas solares o aerotermia con OCUO Renova 🌱⚡\n\nRegístrate con mi enlace y consigue un estudio gratuito:\n${REF_LINK}`)}`;window.open(url,"_blank")}}>
+            🟢 WhatsApp
+          </button>
+        </div>
+        <div style={{fontSize:11,color:"var(--txt3)"}}>
+          💡 <strong>Tip:</strong> El botón WhatsApp abre un mensaje pre-escrito listo para enviar.
+        </div>
+      </div>
+
+      {/* Energy types */}
+      <div className="card cp a3">
+        <div style={{fontWeight:700,fontSize:14,marginBottom:14}}>💶 Recompensas por tipo de instalación</div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:8}}>
+          {ENERGY_TYPES.map(e=>(
+            <div key={e.id} style={{background:"var(--bg)",border:"1px solid var(--brd)",borderRadius:12,padding:"12px 14px",textAlign:"center"}}>
+              <div style={{fontSize:24,marginBottom:6}}>{e.icon}</div>
+              <div style={{fontSize:12,fontWeight:700,marginBottom:4}}>{e.label}</div>
+              <div className="mono" style={{fontSize:16,fontWeight:700,color:"var(--teal)"}}>{eur(e.reward)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Recent */}
+      <div className="card a4" style={{overflow:"hidden"}}>
+        <div style={{padding:"13px 20px",borderBottom:"1px solid var(--brd)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{fontWeight:700,fontSize:14}}>Actividad reciente</div>
+          <span style={{fontSize:12,color:"var(--txt3)"}}>{recs.length} total</span>
+        </div>
+        {recs.slice(0,5).map((r,i)=>{
+          const e=getEnergy(r.type);
+          return(
+            <div key={r.id} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 20px",borderBottom:i<4?"1px solid var(--brd)":"none"}}>
+              <span style={{fontSize:22,flexShrink:0}}>{e.icon}</span>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontSize:13,fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.contact}</div>
+                <div style={{fontSize:11,color:"var(--txt3)"}}>{r.city} · {dFmt(r.date)}</div>
+              </div>
+              <div style={{textAlign:"right",flexShrink:0}}>
+                {r.reward&&<div className="mono" style={{fontSize:13,fontWeight:700,color:"var(--teal)",marginBottom:3}}>{eur(r.reward)}</div>}
+                <Pill status={r.status}/>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ MIS RECOMENDACIONES ══════════════ */
+function MisRecs({recs,onNew,onUpdate,onDelete}){
+  const [q,setQ]       = useState("");
+  const [fil,setFil]   = useState("todas");
+  const [detail,setDetail]=useState(null);
+  const [sort,setSort] = useState({k:"date",d:-1});
+
+  const done   = recs.filter(r=>r.status==="instalado");
+  const active = recs.filter(r=>!["instalado","descartado"].includes(r.status));
+
+  const rows = recs.filter(r=>{
+    const mq=!q||r.contact.toLowerCase().includes(q.toLowerCase())||r.city.toLowerCase().includes(q.toLowerCase());
+    const mf=fil==="todas"||r.status===fil;
+    return mq&&mf;
+  }).sort((a,b)=>{
+    if(sort.k==="date") return (a.date<b.date?-1:1)*sort.d;
+    if(sort.k==="contact") return a.contact.localeCompare(b.contact)*sort.d;
+    return 0;
+  });
+
+  const ts=k=>setSort(s=>({k,d:s.k===k?-s.d:-1}));
+  const ar=k=>sort.k===k?(sort.d===-1?"↓":"↑"):"";
+
+  return(
+    <div style={{display:"flex",flexDirection:"column",gap:14}}>
+      {detail&&<DetailModal rec={detail} onClose={()=>setDetail(null)} onUpdate={(id,s)=>{onUpdate(id,s);setDetail(null);}}/>}
+
+      <div className="a0" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:8}}>
+        <div>
+          <h1 style={{fontSize:22,fontWeight:800,letterSpacing:"-.02em"}}>Mis recomendaciones</h1>
+          <p style={{fontSize:13,color:"var(--txt2)",marginTop:4}}>{active.length} activas · {done.length} instaladas</p>
+        </div>
+        <button className="btn btn-p a0" onClick={onNew} style={{fontSize:13}}>+ Nueva</button>
+      </div>
+
+      <div className="a1" style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar contacto o ciudad…" style={{flex:1,minWidth:160}}/>
+        <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
+          {[["todas","Todas",recs.length],["enviada","Enviadas",recs.filter(r=>r.status==="enviada").length],["instalado","Instaladas",done.length]].map(([id,lbl,cnt])=>{
+            const on=fil===id;
+            return(
+              <button key={id} className="btn" onClick={()=>setFil(id)}
+                style={{padding:"8px 12px",borderRadius:10,fontSize:12,fontWeight:on?700:500,background:on?"var(--cyan)":"var(--bg)",color:on?"#fff":"var(--txt2)",border:`1px solid ${on?"var(--cyan)":"var(--brd)"}`}}>
+                {lbl} ({cnt})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="card a2" style={{overflow:"hidden"}}>
+        {rows.length===0?(
+          <div style={{padding:"56px",textAlign:"center",color:"var(--txt3)"}}>
+            <div style={{fontSize:40,marginBottom:12}}>🔍</div>
+            <div style={{fontSize:14,fontWeight:600}}>{q?`Sin resultados para "${q}"`:"Aún no tienes recomendaciones"}</div>
+            {!q&&<button className="btn btn-p" onClick={onNew} style={{marginTop:14}}>Hacer mi primera recomendación</button>}
+          </div>
+        ):(
+          <div style={{overflowX:"auto"}}>
+            <table style={{width:"100%",borderCollapse:"collapse",minWidth:500}}>
+              <thead>
+                <tr style={{background:"var(--bg)"}}>
+                  {[{l:"Contacto",k:"contact"},{l:"Ciudad",k:null,hm:true},{l:"Tipo",k:null,hm:true},{l:"Fecha",k:"date"},{l:"Estado",k:null},{l:"Reward",k:null,hm:true},{l:"",k:null}].map(({l,k,hm})=>(
+                    <th key={l} className={hm?"hm":""} style={{padding:"10px 14px",textAlign:"left",fontSize:10,fontWeight:800,color:"var(--txt3)",letterSpacing:".07em",borderBottom:"1px solid var(--brd)",cursor:k?"pointer":"default",userSelect:"none",whiteSpace:"nowrap"}} onClick={()=>k&&ts(k)}>
+                      {l.toUpperCase()}{k&&ar(k)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r,i)=>{
+                  const e=getEnergy(r.type);
+                  return(
+                    <tr key={r.id} className="trow" style={{borderBottom:i<rows.length-1?"1px solid var(--brd)":"none",cursor:"pointer"}} onClick={()=>setDetail(r)}>
+                      <td style={{padding:"10px 14px"}}>
+                        <div style={{display:"flex",alignItems:"center",gap:9}}>
+                          <Avatar name={r.contact} size={28}/>
+                          <span style={{fontSize:13,fontWeight:600}}>{r.contact}</span>
+                        </div>
+                      </td>
+                      <td className="hm" style={{padding:"10px 14px",fontSize:13,color:"var(--txt2)"}}>{r.city}</td>
+                      <td className="hm" style={{padding:"10px 14px"}}><EnergyTag type={r.type}/></td>
+                      <td style={{padding:"10px 14px",fontSize:12,color:"var(--txt3)",whiteSpace:"nowrap"}}>{dFmt(r.date)}</td>
+                      <td style={{padding:"10px 14px"}}><Pill status={r.status}/></td>
+                      <td className="hm" style={{padding:"10px 14px"}}>
+                        <span className="mono" style={{fontSize:13,fontWeight:700,color:r.reward?"var(--teal)":"var(--txt3)"}}>{r.reward?eur(r.reward):"—"}</span>
+                      </td>
+                      <td style={{padding:"10px 14px"}}>
+                        <div style={{display:"flex",gap:5}}>
+                          <span style={{fontSize:11,color:"var(--cyan)",fontWeight:700}}>Ver →</span>
+                          <button className="btn" onClick={e2=>{e2.stopPropagation();if(window.confirm("¿Eliminar?"))onDelete(r.id);}} style={{padding:"3px 8px",borderRadius:7,fontSize:11,background:"var(--redL)",color:"var(--red)",border:"none"}}>🗑</button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div className="a3" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:10}}>
+        {[
+          {l:"Total",v:recs.length,c:"var(--txt)"},
+          {l:"Activas",v:active.length,c:"var(--cyan)"},
+          {l:"Instaladas",v:done.length,c:"var(--teal)"},
+          {l:"Ganado",v:eur(done.reduce((s,r)=>s+(r.reward||350),0)),c:"var(--teal2)"},
+        ].map(({l,v,c})=>(
+          <div key={l} style={{background:"var(--card)",border:"1px solid var(--brd)",borderRadius:12,padding:"11px 14px"}}>
+            <div style={{fontSize:11,color:"var(--txt3)",marginBottom:4}}>{l}</div>
+            <div className="mono" style={{fontSize:20,fontWeight:700,color:c}}>{v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ CÓMO FUNCIONA ════════════════════ */
+function ComoFunciona({onNew}){
+  const [openFaq,setOpen]=useState(null);
+  return(
+    <div style={{display:"flex",flexDirection:"column",gap:18}}>
+      <div className="a0">
+        <h1 style={{fontSize:22,fontWeight:800,letterSpacing:"-.02em"}}>Cómo funciona</h1>
+        <p style={{fontSize:13,color:"var(--txt2)",marginTop:4}}>Todo lo que necesitas saber para empezar.</p>
+      </div>
+
+      <div className="a1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:12}}>
+        {[
+          {n:"01",e:"💬",t:"Recomiendas",d:"Conoces a alguien que quiere ahorrar en su factura de luz o dar el salto a las renovables. Lo conectas con OCUO Renova en 2 minutos.",c:"var(--cyan)"},
+          {n:"02",e:"📞",t:"Contactamos",d:"Un técnico experto llama a tu contacto en menos de 24h, realiza un estudio gratuito y le presenta la mejor solución para su hogar.",c:"#0369A1"},
+          {n:"03",e:"⚙️",t:"Instalamos",d:"OCUO gestiona permisos, subvenciones Next Generation EU e instalación. El cliente solo tiene que decir que sí.",c:"var(--pur)"},
+          {n:"04",e:"💰",t:"¡Cobras!",d:"La recompensa se acredita en tu cuenta OCUO Renova una vez finalizada la instalación. Transferencia en 10 días hábiles.",c:"var(--teal)"},
+        ].map(({n,e,t,d,c})=>(
+          <div key={n} className="card" style={{padding:"20px",borderTop:`3px solid ${c}`}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
+              <div className="mono" style={{fontSize:10,fontWeight:800,color:c,background:`${c}18`,borderRadius:6,padding:"2px 8px"}}>{n}</div>
+              <span style={{fontSize:20}}>{e}</span>
+            </div>
+            <div style={{fontWeight:700,fontSize:14,marginBottom:5}}>{t}</div>
+            <div style={{fontSize:13,color:"var(--txt2)",lineHeight:1.65}}>{d}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Rewards table */}
+      <div className="card cp a2">
+        <div style={{fontWeight:700,fontSize:15,marginBottom:16}}>💶 Tabla de recompensas</div>
+        <div style={{overflowX:"auto"}}>
+          <table style={{width:"100%",borderCollapse:"collapse",minWidth:360}}>
+            <thead>
+              <tr style={{background:"var(--bg)"}}>
+                {["Tipo de instalación","Precio medio","Tu recompensa"].map(h=>(
+                  <th key={h} style={{padding:"10px 14px",textAlign:"left",fontSize:11,fontWeight:800,color:"var(--txt3)",letterSpacing:".05em",borderBottom:"1px solid var(--brd)"}}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ENERGY_TYPES.map((e,i)=>(
+                <tr key={e.id} style={{borderBottom:"1px solid var(--brd)",background:i%2?"var(--bg)":"transparent"}}>
+                  <td style={{padding:"10px 14px"}}><EnergyTag type={e.id}/></td>
+                  <td style={{padding:"10px 14px",fontSize:13,color:"var(--txt2)"}}>—</td>
+                  <td style={{padding:"10px 14px"}}><strong className="mono" style={{color:"var(--teal)",fontSize:14}}>{eur(e.reward)}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{fontSize:11,color:"var(--txt3)",marginTop:10}}>* Importes orientativos. La recompensa final puede variar según el proyecto.</div>
+      </div>
+
+      {/* FAQ */}
+      <div className="card a3" style={{overflow:"hidden"}}>
+        <div style={{padding:"15px 22px",borderBottom:"1px solid var(--brd)"}}>
+          <div style={{fontWeight:700,fontSize:15}}>❓ Preguntas frecuentes</div>
+        </div>
+        {FAQS.map((f,i)=>(
+          <div key={i} className="faq" onClick={()=>setOpen(openFaq===i?null:i)}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 22px",gap:12}}>
+              <div style={{fontSize:14,fontWeight:600,flex:1}}>{f.q}</div>
+              <div style={{fontSize:18,color:"var(--txt3)",flexShrink:0,transition:"transform .2s",transform:openFaq===i?"rotate(45deg)":"none"}}>+</div>
+            </div>
+            {openFaq===i&&<div style={{padding:"0 22px 14px",fontSize:13,color:"var(--txt2)",lineHeight:1.7}}>{f.a}</div>}
+          </div>
+        ))}
+      </div>
+
+      {/* CTA */}
+      <div className="a4" style={{background:"var(--hero)",borderRadius:20,padding:"30px",textAlign:"center",color:"#fff"}}>
+        <div style={{fontSize:32,marginBottom:10}}>🌱</div>
+        <div style={{fontSize:22,fontWeight:800,marginBottom:8}}>¿Listo para empezar?</div>
+        <div style={{fontSize:14,opacity:.85,marginBottom:22}}>Tu primera recomendación puede estar a 2 minutos de distancia. Sin experiencia previa. Sin inversión.</div>
+        <button className="btn" onClick={onNew} style={{background:"#fff",color:"var(--cyan2)",padding:"14px 32px",borderRadius:12,fontWeight:800,fontSize:15}}>
+          ☀️ Hacer mi primera recomendación
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════ ROOT APP ═════════════════════════ */
+function App(){
+  const [user,setUser]     = useState(null);
+  const [tab,setTab]       = useState("dash");
+  const [recs,setRecs]     = useState(SAMPLE);
+  const [showNew,setNew]   = useState(false);
+  const [showWith,setWith] = useState(false);
+
+  const addRec    = r  => { setRecs(p=>[r,...p]); setNew(false); toast("✅ Recomendación enviada"); };
+  const updStatus = (id,s) => setRecs(p=>p.map(r=>r.id===id?{...r,status:s,reward:s==="instalado"?getReward(r.type):r.reward}:r));
+  const delRec    = id => { setRecs(p=>p.filter(r=>r.id!==id)); toast("🗑 Eliminada"); };
+
+  const done    = recs.filter(r=>r.status==="instalado");
+  const balance = done.reduce((s,r)=>s+(r.reward||350),0);
+
+  if(!user) return <Login onLogin={u=>{setUser(u);toast(`¡Bienvenido, ${u.name.split(" ")[0]}! 👋`)}}/>;
+
+  const TABS=[["dash","🏠 Panel"],["recs","📋 Recomendaciones"],["info","ℹ️ Cómo funciona"]];
+
+  return(
+    <>
+      {/* Header */}
+      <header style={{background:"#fff",borderBottom:"1px solid var(--brd)",padding:"0 20px",height:60,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:50}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <OcuoLogo size={22}/>
+          <div style={{fontSize:9,color:"var(--txt3)",fontWeight:800,letterSpacing:".08em",marginLeft:2}}>{TAGLINE}</div>
+        </div>
+
+        {/* Desktop nav */}
+        <nav className="hd" style={{display:"flex",gap:2}}>
+          {TABS.map(([id,lbl])=>(
+            <button key={id} className="btn btn-g" onClick={()=>setTab(id)}
+              style={{fontSize:13,fontWeight:tab===id?700:500,color:tab===id?"var(--cyan)":"var(--txt2)",background:tab===id?"var(--cyanL)":"transparent"}}>
+              {lbl}
+            </button>
+          ))}
+        </nav>
+
+        <div style={{display:"flex",alignItems:"center",gap:8}}>
+          <button className="btn btn-p hd" onClick={()=>setNew(true)} style={{fontSize:13,padding:"8px 16px",borderRadius:9}}>+ Recomendar</button>
+          <div style={{textAlign:"right",marginRight:4}}>
+            <div style={{fontSize:12,fontWeight:700,color:"var(--txt)"}}>{user.name}</div>
+            {balance>0&&<div className="mono" style={{fontSize:10,color:"var(--teal)",fontWeight:700}}>{eur(balance)} disponibles</div>}
+          </div>
+          <Avatar name={user.name} size={34}/>
+          <button className="btn btn-g" onClick={()=>setUser(null)} style={{fontSize:11,color:"var(--txt3)",padding:"6px 10px"}}>Salir</button>
+        </div>
+      </header>
+
+      {/* Mobile nav */}
+      <nav className="mn" style={{background:"#fff",borderBottom:"1px solid var(--brd)",display:"none"}}>
+        {TABS.map(([id,lbl])=>(
+          <button key={id} className="btn" onClick={()=>setTab(id)}
+            style={{flex:1,padding:"10px 2px",fontSize:10,fontWeight:tab===id?700:500,color:tab===id?"var(--cyan)":"var(--txt3)",background:"transparent",border:"none",borderBottom:`2px solid ${tab===id?"var(--cyan)":"transparent"}`,borderRadius:0}}>
+            {lbl}
+          </button>
+        ))}
+      </nav>
+
+      <main style={{maxWidth:920,margin:"0 auto",padding:"22px 14px 60px"}}>
+        {tab==="dash"&&<Dashboard recs={recs} user={user} onNew={()=>setNew(true)} onWithdraw={()=>setWith(true)}/>}
+        {tab==="recs"&&<MisRecs recs={recs} onNew={()=>setNew(true)} onUpdate={updStatus} onDelete={delRec}/>}
+        {tab==="info"&&<ComoFunciona onNew={()=>setNew(true)}/>}
+      </main>
+
+      {showNew&&<NewRecModal onAdd={addRec} onClose={()=>setNew(false)}/>}
+      {showWith&&<WithdrawModal balance={balance} onClose={()=>setWith(false)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
